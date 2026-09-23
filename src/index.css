@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+:root {
+  --wine: #2a0814;
+  --wine-deep: #1a050c;
+  --maroon: #5c1025;
+  --gold: #d4af37;
+  --gold-soft: #f0d78c;
+  --saffron: #c45c26;
+  --cream: #fbf4e6;
+  --ivory: #fff8ee;
+  --lotus: #c73e66;
+  --peacock: #0e4a4a;
+  --ink: #2b140f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--wine-deep);
+  color: var(--cream);
+}
+
+body {
+  font-family: "Cormorant Garamond", "Noto Serif Devanagari", serif;
+}
+
+.font-dev {
+  font-family: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif;
+}
+
+.font-title {
+  font-family: "Cinzel Decorative", "Tiro Devanagari Hindi", serif;
+}
+
+.ornament-frame {
+  position: relative;
+}
+
+.ornament-frame::before,
+.ornament-frame::after {
+  content: "";
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  border: 1.5px solid var(--gold);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ornament-frame::before {
+  top: 10px;
+  left: 10px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.ornament-frame::after {
+  top: 10px;
+  right: 10px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.gold-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.gold-line-thick {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-soft), var(--gold), var(--gold-soft), transparent);
+}
+
+.verse-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.verse-scroll::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 99px;
+}
+
+.toc-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.toc-scroll::-webkit-scrollbar-thumb {
+  background: #d4af37aa;
+  border-radius: 99px;
+}
+
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-rise {
+  animation: fadeRise 0.55s ease both;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.gold-text {
+  background: linear-gradient(90deg, #8a6a1a, #f0d78c, #d4af37, #fff3c4, #d4af37);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 8s linear infinite;
+}
+
+.lotus-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #f0d78c, #d4af37 55%, #8a6a1a);
+}
+
+@media print {
+  html,
+  body,
+  #root {
+    overflow: visible;
+    height: auto;
+  }
+}
