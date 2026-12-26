@@ -215,7 +215,7 @@ export function PadIndexView({
                   }`}
                 >
                   {raga}{" "}
-                  <span className={`font-ui text-[10px] tabular-nums ${active ? "opacity-85" : "text-[var(--ink-subtle)]"}`}>
+                  <span className={`font-ui text-xs tabular-nums ${active ? "opacity-85" : "text-[var(--ink-subtle)]"}`}>
                     {count}
                   </span>
                 </button>

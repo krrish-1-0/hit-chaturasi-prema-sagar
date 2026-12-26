@@ -102,7 +102,7 @@ export function ReaderDrawer({
         <div className="flex-1 overflow-y-auto px-5 py-4 space-y-6">
           {query.trim() ? (
             <div>
-              <p className="font-ui text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--ink-subtle)] mb-2">
+              <p className="font-ui text-xs font-medium uppercase tracking-[0.14em] text-[var(--ink-subtle)] mb-2">
                 Matching Padas ({matchingPads.length})
               </p>
               {matchingPads.length === 0 ? (
@@ -124,7 +124,7 @@ export function ReaderDrawer({
                         <span className="block font-dev text-sm text-[var(--ink-primary)] truncate">
                           {p.titleHi}
                         </span>
-                        <span className="block font-ui text-[10px] text-[var(--ink-subtle)] truncate">
+                        <span className="block font-ui text-xs text-[var(--ink-subtle)] truncate">
                           राग {p.raag} · {p.titleEn}
                         </span>
                       </div>
@@ -169,7 +169,7 @@ export function ReaderDrawer({
               {/* Saved Bookmarks */}
               {bookmarkedPads.length > 0 && (
                 <div className="pt-4 border-t border-[var(--border-subtle)]">
-                  <p className="font-ui text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--accent)] mb-2 flex items-center gap-1.5">
+                  <p className="font-ui text-xs font-medium uppercase tracking-[0.14em] text-[var(--accent)] mb-2 flex items-center gap-1.5">
                     <BookmarkIcon className="h-3 w-3" filled />
                     Saved Padas ({bookmarkedPads.length})
                   </p>
@@ -194,7 +194,7 @@ export function ReaderDrawer({
 
               {/* Quick Pad Grid */}
               <div className="pt-4 border-t border-[var(--border-subtle)]">
-                <p className="font-ui text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--ink-subtle)] mb-2.5">
+                <p className="font-ui text-xs font-medium uppercase tracking-[0.14em] text-[var(--ink-subtle)] mb-2.5">
                   पद १–८४ · Quick Grid
                 </p>
                 <div className="grid grid-cols-7 gap-1">
@@ -227,7 +227,7 @@ export function ReaderDrawer({
 
               {/* Introduction Sections */}
               <div className="pt-4 border-t border-[var(--border-subtle)]">
-                <p className="font-ui text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--ink-subtle)] mb-2">
+                <p className="font-ui text-xs font-medium uppercase tracking-[0.14em] text-[var(--ink-subtle)] mb-2">
                   जीवन व तत्त्व · Introduction
                 </p>
                 <div className="space-y-0.5">
@@ -252,7 +252,7 @@ export function ReaderDrawer({
 
               {/* Extra Sections */}
               <div className="pt-4 border-t border-[var(--border-subtle)] pb-6">
-                <p className="font-ui text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--ink-subtle)] mb-2">
+                <p className="font-ui text-xs font-medium uppercase tracking-[0.14em] text-[var(--ink-subtle)] mb-2">
                   सेवा व परम्परा · Lineage
                 </p>
                 <div className="space-y-0.5">

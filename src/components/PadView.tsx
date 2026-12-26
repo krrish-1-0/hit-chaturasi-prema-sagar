@@ -150,7 +150,7 @@ export function PadView({
               <span className="font-dev text-xs sm:text-sm text-[var(--ink-subtle)] tracking-[0.04em]">
                 मूल पद · ब्रजभाषा
               </span>
-              <span className="font-ui text-[10px] uppercase tracking-[0.16em] text-[var(--ink-subtle)]">
+              <span className="font-ui text-xs uppercase tracking-[0.16em] text-[var(--ink-subtle)]">
                 Original Verse
               </span>
             </div>
@@ -163,7 +163,7 @@ export function PadView({
           </div>
 
           <footer className="mt-9 pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between gap-3">
-            <span className="font-ui text-[10px] uppercase tracking-[0.14em] text-[var(--ink-subtle)]">
+            <span className="font-ui text-xs uppercase tracking-[0.14em] text-[var(--ink-subtle)]">
               Shri Hit Harivansh
             </span>
             <p className="font-dev text-sm text-[var(--accent)]">
@@ -185,7 +185,7 @@ export function PadView({
               <span className="font-dev text-xs sm:text-sm text-[var(--accent)] tracking-[0.04em]">
                 भावार्थ
               </span>
-              <span className="font-ui text-[10px] uppercase tracking-[0.16em] text-[var(--ink-subtle)]">
+              <span className="font-ui text-xs uppercase tracking-[0.16em] text-[var(--ink-subtle)]">
                 Hindi Essence
               </span>
             </div>
@@ -198,7 +198,7 @@ export function PadView({
 
           <div>
             <div className="flex items-center justify-between gap-2 mb-3">
-              <span className="font-ui text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--ink-subtle)]">
+              <span className="font-ui text-xs font-medium uppercase tracking-[0.18em] text-[var(--ink-subtle)]">
                 English Meaning
               </span>
             </div>
