@@ -2,7 +2,7 @@
 <html lang="hi">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>श्री हित चौरासी — Shri Hit Chaturasi · Editorial Scripture Reader</title>
     <meta
       name="description"
@@ -19,8 +19,11 @@
       (function () {
         try {
           var saved = localStorage.getItem("hc-theme");
-          if (saved === "dark") {
+          var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (saved === "dark" || (!saved && prefersDark)) {
             document.documentElement.classList.add("dark");
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute("content", "#171411");
           }
         } catch (e) {}
       })();
