@@ -48,10 +48,15 @@ function buildSlides(): Slide[] {
 
 function readStoredTheme(): "light" | "dark" {
   try {
-    return localStorage.getItem(LS_THEME) === "dark" ? "dark" : "light";
+    const saved = localStorage.getItem(LS_THEME);
+    if (saved === "dark" || saved === "light") return saved;
+    if (typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches) {
+      return "dark";
+    }
   } catch {
-    return "light";
+    // ignore
   }
+  return "light";
 }
 
 function readStoredScaleIndex(): number {
@@ -94,7 +99,17 @@ export default function App() {
   const slides = useMemo(buildSlides, []);
   const total = slides.length;
 
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(() => {
+    if (typeof window !== "undefined") {
+      const m = window.location.hash.match(/^#pad-(\d+)$/i);
+      if (m) {
+        const num = Number(m[1]);
+        const idx = slides.findIndex((s) => s.type === "pad" && s.data.number === num);
+        if (idx >= 0) return idx;
+      }
+    }
+    return 0;
+  });
   const [resumeIndex] = useState(() => readStoredLastIndex(slides.length));
   const [theme, setTheme] = useState<"light" | "dark">(readStoredTheme);
   const [scaleIdx, setScaleIdx] = useState<number>(readStoredScaleIndex);
@@ -145,7 +160,7 @@ export default function App() {
     }
   }, [bookmarks]);
 
-  // Persist last reading position
+  // Persist last reading position & sync #pad-N URL hash
   useEffect(() => {
     if (index > 0) {
       try {
@@ -154,7 +169,14 @@ export default function App() {
         // ignore
       }
     }
-  }, [index]);
+    const cur = slides[index];
+    if (typeof window !== "undefined" && cur) {
+      const nextHash = cur.type === "pad" ? `#pad-${cur.data.number}` : "";
+      if (window.location.hash !== nextHash) {
+        window.history.replaceState(null, "", nextHash || window.location.pathname + window.location.search);
+      }
+    }
+  }, [index, slides]);
 
   const go = useCallback(
     (n: number) => {
@@ -347,7 +369,7 @@ export default function App() {
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               {/* Reader Font Scale Toggle A- / A+ */}
               <div
-                className="hidden sm:inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5"
+                className="inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5"
                 role="group"
                 aria-label="Reader text size"
               >
