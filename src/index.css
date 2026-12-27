@@ -235,3 +235,13 @@
 }
 
 .dark .paper-grain { background-image: none; /* calm dark surface */ }
+
+/* === Hit Chaturasi Prema Sagar: Folio Scripture Polish (Safe Drop-In) === */
+[lang="hi"], [lang="sa"], .font-devanagari, .devanagari { line-height: 1.92; padding-block: 0.06em; text-rendering: optimizeLegibility; }
+::selection { background: var(--accent-soft, rgba(166, 70, 36, 0.14)); color: var(--ink-primary, #2a221c); }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(166, 70, 36, 0.25); border-radius: 999px; }
+button, [role="button"], nav a { min-height: 44px; touch-action: manipulation; transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease; }
+button:active, [role="button"]:active { transform: scale(0.98); }
+:focus-visible { outline: 2px solid var(--accent, #a64624); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
