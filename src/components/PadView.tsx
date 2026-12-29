@@ -59,7 +59,7 @@ export function PadView({
 
   return (
     <article
-      className={`mx-auto w-full px-5 sm:px-8 pb-14 transition-all duration-300 ${
+      className={`mx-auto w-full px-5 sm:px-8 pb-14 transition-all duration-300 prema-pad-page ${
         focusMode ? "max-w-3xl pt-12 sm:pt-16" : "max-w-5xl pt-5 sm:pt-9"
       }`}
     >
@@ -135,7 +135,7 @@ export function PadView({
 
       {/* Main Palm-Leaf Scripture Folio */}
       <div
-        className={`folio-card rounded-2xl overflow-hidden grid grid-cols-1 ${
+        className={`folio-card rounded-2xl overflow-hidden grid grid-cols-1 prema-pad-folio ${
           focusMode ? "" : "lg:grid-cols-12"
         }`}
       >
@@ -143,7 +143,7 @@ export function PadView({
         <div
           className={`${
             focusMode ? "px-6 sm:px-12 py-10 sm:py-14" : "lg:col-span-7 px-6 sm:px-9 md:px-11 py-8 sm:py-11 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)]"
-          } flex flex-col justify-between bg-[var(--bg-surface)]`}
+          } flex flex-col justify-between bg-[var(--bg-surface)] prema-pad-original`}
         >
           <div>
             <div className="flex items-center justify-between gap-2 mb-6 pb-3 border-b border-[var(--border-subtle)]">
@@ -178,7 +178,7 @@ export function PadView({
             focusMode
               ? "px-6 sm:px-12 py-8 sm:py-11 border-t border-[var(--border-subtle)]"
               : "lg:col-span-5 px-6 sm:px-8 py-8 sm:py-11"
-          } bg-[var(--bg-surface-warm)] flex flex-col justify-start`}
+          } bg-[var(--bg-surface-warm)] flex flex-col justify-start prema-pad-meaning`}
         >
           <div>
             <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-[var(--border-subtle)]">

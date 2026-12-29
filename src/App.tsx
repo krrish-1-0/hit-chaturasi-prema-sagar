@@ -104,7 +104,7 @@ export default function App() {
       const m = window.location.hash.match(/^#pad-(\d+)$/i);
       if (m) {
         const num = Number(m[1]);
-        const idx = slides.findIndex((s) => s.type === "pad" && s.data.number === num);
+        const idx = slides.findIndex((s) => s.type === "pad" && s.data.n === num);
         if (idx >= 0) return idx;
       }
     }
@@ -171,7 +171,7 @@ export default function App() {
     }
     const cur = slides[index];
     if (typeof window !== "undefined" && cur) {
-      const nextHash = cur.type === "pad" ? `#pad-${cur.data.number}` : "";
+      const nextHash = cur.type === "pad" ? `#pad-${cur.data.n}` : "";
       if (window.location.hash !== nextHash) {
         window.history.replaceState(null, "", nextHash || window.location.pathname + window.location.search);
       }
@@ -316,7 +316,7 @@ export default function App() {
 
   return (
     <div
-      className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)] paper-grain flex flex-col"
+      className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)] paper-grain flex flex-col prema-reader"
       onTouchStart={(e) => {
         const t = e.changedTouches[0];
         touchStart.current = { x: t.clientX, y: t.clientY };
@@ -343,7 +343,7 @@ export default function App() {
 
       {/* Minimal Editorial Top Header (Hidden in Focus Mode) */}
       {!focusMode && (
-        <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-md no-print">
+        <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-md no-print reader-topbar">
           <div className="mx-auto max-w-6xl h-[54px] px-4 sm:px-6 flex items-center justify-between gap-3">
             {/* Brand + Context */}
             <div className="flex items-center gap-3 min-w-0">
@@ -481,7 +481,7 @@ export default function App() {
       )}
 
       {/* Main Reading Canvas */}
-      <main className={`flex-1 w-full ${focusMode ? "pb-16" : "pb-24"}`}>
+      <main className={`flex-1 w-full reader-main ${focusMode ? "pb-16" : "pb-24"}`}>
         <div key={index} className="page-reveal">
           {currentSlide.type === "info" && currentSlide.data.kind === "title" && (
             <TitleView
@@ -542,7 +542,7 @@ export default function App() {
       {!focusMode && (
         <nav
           aria-label="Reader pagination"
-          className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 sm:gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-md px-2.5 py-1.5 shadow-[var(--shadow-float)] no-print max-w-[calc(100vw-24px)]"
+          className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 sm:gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-md px-2.5 py-1.5 shadow-[var(--shadow-float)] no-print max-w-[calc(100vw-24px)] reader-pagination"
         >
           <button
             onClick={prev}

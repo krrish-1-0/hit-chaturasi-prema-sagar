@@ -245,3 +245,856 @@ button, [role="button"], nav a { min-height: 44px; touch-action: manipulation; t
 button:active, [role="button"]:active { transform: scale(0.98); }
 :focus-visible { outline: 2px solid var(--accent, #a64624); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+/* === Prema Sagar 2026 W3C Devanagari & Longform Reader Upgrade === */
+:root {
+  scroll-padding-top: 5rem;
+  scroll-padding-bottom: max(4.5rem, env(safe-area-inset-bottom, 16px));
+}
+html, body, #root {
+  min-height: 100dvh;
+}
+/* W3C Devanagari Layout: strictly zero letter-spacing & generous vertical breathing room */
+:lang(hi), :lang(sa), [lang="hi"], [lang="sa"], .font-devanagari, .devanagari {
+  letter-spacing: 0 !important;
+  overflow: visible;
+  padding-block: 0.08em;
+}
+/* Anchor jump clearance under sticky reader chrome (WCAG 2.2 SC 2.4.11) */
+article, section, [id^="pad"], [id^="pada"] {
+  scroll-margin-top: 5rem;
+}
+/* Tabular numerals for pada numbers & folio counts */
+.tabular-nums, time, kbd, .font-mono {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+/* Safe-area bottom padding for floating reader controls on mobile */
+.fixed.bottom-0, [class*="bottom-0"] {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+}
+@media (prefers-reduced-transparency: reduce) {
+  [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+@media (prefers-contrast: more) {
+  .folio-card, .folio-card-warm, button {
+    border-width: 1.5px !important;
+  }
+}
+
+
+/* ==========================================================================
+   PREMA SAGAR — HERITAGE READER ART DIRECTION
+   Added as a scoped layer. The original folio styling and user CSS edits remain.
+   ========================================================================== */
+
+.prema-reader {
+  --bg-canvas: #f3eee4;
+  --bg-surface: #fffdf8;
+  --bg-surface-warm: #faf5eb;
+  --bg-surface-muted: #eee6d8;
+  --bg-glass: rgba(249, 246, 239, .9);
+  --bg-overlay: rgba(30, 25, 20, .48);
+  --ink-primary: #2b251e;
+  --ink-secondary: #50463a;
+  --ink-muted: #786b5b;
+  --ink-subtle: #897b69;
+  --border-subtle: #e5dac8;
+  --border-strong: #cdbb9f;
+  --accent: #925039;
+  --accent-hover: #753d2b;
+  --accent-soft: rgba(146, 80, 57, .09);
+  --accent-border: rgba(146, 80, 57, .28);
+  --shadow-folio: 0 1px 2px rgba(42, 34, 28, .035), 0 18px 48px -26px rgba(61, 43, 29, .2);
+  --shadow-float: 0 12px 34px -16px rgba(47, 35, 25, .24), 0 2px 8px rgba(47, 35, 25, .08);
+  background:
+    radial-gradient(70rem 34rem at 50% -14rem, rgba(176, 135, 83, .13), transparent 70%),
+    radial-gradient(42rem 28rem at 100% 55%, rgba(146, 80, 57, .035), transparent 78%),
+    var(--bg-canvas);
+  color: var(--ink-primary);
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+.dark .prema-reader {
+  --bg-canvas: #171511;
+  --bg-surface: #211d17;
+  --bg-surface-warm: #1d1914;
+  --bg-surface-muted: #2a241c;
+  --bg-glass: rgba(25, 22, 17, .91);
+  --bg-overlay: rgba(5, 5, 4, .72);
+  --ink-primary: #f1e8da;
+  --ink-secondary: #d2c5b2;
+  --ink-muted: #a99a85;
+  --ink-subtle: #887b69;
+  --border-subtle: #373027;
+  --border-strong: #514535;
+  --accent: #d5a06e;
+  --accent-hover: #e4b482;
+  --accent-soft: rgba(213, 160, 110, .12);
+  --accent-border: rgba(213, 160, 110, .32);
+  --shadow-folio: 0 1px 2px rgba(0,0,0,.3), 0 22px 58px -26px rgba(0,0,0,.58);
+  --shadow-float: 0 14px 36px -16px rgba(0,0,0,.58), 0 2px 8px rgba(0,0,0,.24);
+  background:
+    radial-gradient(72rem 36rem at 50% -14rem, rgba(180, 124, 69, .1), transparent 72%),
+    radial-gradient(48rem 30rem at 100% 58%, rgba(164, 94, 56, .045), transparent 80%),
+    var(--bg-canvas);
+}
+
+.prema-reader,
+.prema-reader * {
+  box-sizing: border-box;
+}
+
+.prema-reader button,
+.prema-reader a,
+.prema-reader input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.prema-reader button {
+  min-height: 42px;
+}
+
+.prema-reader :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.prema-reader ::selection {
+  color: var(--ink-primary);
+  background: rgba(189, 143, 88, .22);
+}
+
+.prema-reader .paper-grain {
+  background-image:
+    radial-gradient(rgba(126, 94, 60, .09) .55px, transparent .55px),
+    linear-gradient(180deg, rgba(255,255,255,.14), transparent 34rem);
+  background-position: 0 0, 0 0;
+  background-size: 22px 22px, auto;
+}
+
+.dark .prema-reader .paper-grain {
+  background-image:
+    radial-gradient(rgba(232, 211, 179, .035) .6px, transparent .6px),
+    linear-gradient(180deg, rgba(255,255,255,.012), transparent 36rem);
+}
+
+/* Reader identity and top navigation */
+.prema-reader .reader-topbar {
+  border-color: var(--border-subtle);
+  background: var(--bg-glass);
+  box-shadow: 0 5px 22px rgba(42, 34, 28, .035);
+  -webkit-backdrop-filter: blur(20px) saturate(125%);
+  backdrop-filter: blur(20px) saturate(125%);
+}
+
+.prema-reader .reader-topbar > div {
+  max-width: 1180px;
+  height: 66px;
+  padding-inline: 24px;
+}
+
+.prema-reader .reader-topbar button[aria-label="Go to cover"] {
+  min-height: 42px;
+  gap: 10px;
+  padding: 0 10px 0 7px;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: background .2s ease, color .2s ease;
+}
+
+.prema-reader .reader-topbar button[aria-label="Go to cover"]:hover {
+  background: var(--accent-soft);
+}
+
+.prema-reader .reader-topbar button[aria-label="Go to cover"] svg {
+  width: 22px;
+  height: 22px;
+  filter: drop-shadow(0 2px 3px rgba(145, 75, 48, .12));
+}
+
+.prema-reader .reader-topbar button[aria-label="Enter Focus Mode"],
+.prema-reader .reader-topbar button[aria-label="Open contents drawer"],
+.prema-reader .reader-topbar button[aria-label="Enable light mode"],
+.prema-reader .reader-topbar button[aria-label="Enable dark mode"],
+.prema-reader .reader-topbar [role="group"] {
+  min-height: 40px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+  border-color: var(--border-subtle);
+  box-shadow: 0 1px 2px rgba(42, 34, 28, .035);
+}
+
+.prema-reader .reader-topbar button:hover {
+  border-color: var(--accent-border);
+}
+
+.prema-reader .reader-topbar [role="group"] button {
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: 8px;
+}
+
+.prema-reader .reader-topbar [role="group"] button:not(:disabled):hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.prema-reader > div[aria-hidden="true"]:first-child {
+  height: 3px;
+  background: var(--border-subtle);
+}
+
+.prema-reader > div[aria-hidden="true"]:first-child > div {
+  background: linear-gradient(90deg, var(--accent), #c49a66 68%, #d2b98e);
+}
+
+/* Cover: archival art plate meets editorial title page */
+.prema-reader .prema-cover {
+  max-width: 1180px;
+  padding-top: 34px;
+  padding-bottom: 68px;
+}
+
+.prema-reader .prema-cover-card {
+  min-height: 650px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 26px;
+  background:
+    linear-gradient(130deg, var(--bg-surface) 0%, var(--bg-surface-warm) 100%);
+  box-shadow: var(--shadow-folio);
+  position: relative;
+  isolation: isolate;
+}
+
+.prema-reader .prema-cover-card::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  z-index: -1;
+  border: 1px solid color-mix(in srgb, var(--border-strong) 48%, transparent);
+  border-radius: 19px;
+  pointer-events: none;
+}
+
+.prema-reader .prema-cover-art {
+  padding: 26px;
+  background:
+    radial-gradient(30rem 22rem at 50% 42%, rgba(189, 147, 91, .13), transparent 70%),
+    linear-gradient(150deg, var(--bg-surface-muted), var(--bg-surface-warm));
+  border-color: var(--border-subtle);
+}
+
+.prema-reader .prema-cover-art > div.relative {
+  position: relative;
+  min-height: 430px;
+  border: 1px solid color-mix(in srgb, var(--border-strong) 68%, transparent);
+  border-radius: 18px;
+  background: var(--bg-surface-muted);
+  box-shadow: 0 12px 32px rgba(56, 40, 24, .12), inset 0 0 0 5px rgba(255,255,255,.1);
+}
+
+.prema-reader .prema-cover-art img {
+  filter: saturate(.88) contrast(1.025);
+  transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .45s ease;
+}
+
+.prema-reader .prema-cover-art > div.relative:hover img {
+  transform: scale(1.025);
+  filter: saturate(1) contrast(1.04);
+}
+
+.prema-reader .prema-cover-art > div.relative::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(255, 246, 225, .48);
+  border-radius: 11px;
+  pointer-events: none;
+}
+
+.prema-reader .prema-cover-art > p {
+  margin-top: 17px;
+  color: var(--ink-subtle);
+  font-size: 10px;
+  letter-spacing: .19em;
+  font-weight: 650;
+}
+
+.prema-reader .prema-cover-copy {
+  padding: 64px 58px;
+  position: relative;
+}
+
+.prema-reader .prema-cover-copy::after {
+  content: "श्री";
+  position: absolute;
+  right: 35px;
+  top: 22px;
+  color: color-mix(in srgb, var(--accent) 8%, transparent);
+  font-family: "Tiro Devanagari Sanskrit", serif;
+  font-size: clamp(5rem, 12vw, 10rem);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.prema-reader .prema-cover-copy > * {
+  position: relative;
+  z-index: 1;
+}
+
+.prema-reader .prema-cover-copy h1 {
+  max-width: 12ch;
+  margin-top: 23px;
+  color: var(--ink-primary);
+  font-size: clamp(2.65rem, 5vw, 4.35rem);
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.prema-reader .prema-cover-copy > p.font-editorial {
+  margin-top: 10px;
+  color: var(--ink-muted);
+  font-size: clamp(1.35rem, 2.3vw, 1.8rem);
+  line-height: 1.35;
+}
+
+.prema-reader .prema-cover-copy .scaled-prose-hi {
+  max-width: 48ch;
+  font-size: clamp(1.1rem, 1.2vw, 1.24rem);
+  line-height: 2.05;
+}
+
+.prema-reader .prema-cover-copy .scaled-prose-en {
+  max-width: 54ch;
+  line-height: 1.85;
+}
+
+.prema-reader .prema-cover-copy button {
+  min-height: 48px;
+  padding-inline: 22px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.prema-reader .prema-cover-copy button:first-child {
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.prema-reader .prema-cover-copy button:first-child:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 9px 24px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.prema-reader .prema-cover-copy > div:last-child {
+  border-color: var(--border-subtle);
+  color: var(--ink-subtle);
+}
+
+.prema-reader .prema-cover-copy > div:last-child span:first-child {
+  color: var(--accent);
+}
+
+/* Shared folio surface and content rhythm */
+.prema-reader .folio-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 22px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-folio);
+}
+
+.prema-reader .folio-card::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid color-mix(in srgb, var(--border-strong) 23%, transparent);
+  border-radius: 15px;
+  pointer-events: none;
+}
+
+.prema-reader .folio-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.prema-reader .folio-double-rule::before,
+.prema-reader .folio-double-rule::after {
+  border-color: color-mix(in srgb, var(--accent) 58%, var(--border-strong));
+}
+
+/* Main verse: broad reading column, deliberate separation of commentary */
+.prema-reader .prema-pad-page {
+  max-width: 1180px;
+  padding-top: 30px;
+  padding-bottom: 100px;
+}
+
+.prema-reader .prema-pad-page > header {
+  align-items: flex-end;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.prema-reader .prema-pad-page > header h1 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.prema-reader .prema-pad-page > header p.font-editorial {
+  color: var(--ink-muted);
+}
+
+.prema-reader .prema-pad-page > header button {
+  min-height: 36px;
+  border-radius: 9px;
+}
+
+.prema-reader .prema-pad-folio {
+  grid-template-columns: minmax(0, 1.18fr) minmax(300px, .82fr);
+  align-items: stretch;
+  border-radius: 22px;
+  box-shadow: var(--shadow-folio);
+}
+
+.prema-reader .prema-pad-original {
+  padding: clamp(28px, 4vw, 48px);
+  background:
+    radial-gradient(34rem 22rem at 50% 0%, rgba(190, 150, 96, .075), transparent 75%),
+    var(--bg-surface);
+}
+
+.prema-reader .prema-pad-original > div > div:first-child {
+  margin-bottom: 25px;
+  padding-bottom: 14px;
+  border-color: var(--border-subtle);
+}
+
+.prema-reader .prema-pad-original .folio-double-rule {
+  margin-bottom: 27px;
+  opacity: .72;
+}
+
+.prema-reader .prema-pad-original .scaled-verse {
+  max-width: 58ch;
+  margin-inline: auto;
+  color: var(--ink-primary);
+  font-size: calc(clamp(1.36rem, 1.15rem + .95vw, 1.8rem) * var(--reader-scale));
+  line-height: 2.12;
+  letter-spacing: 0 !important;
+  text-align: center;
+  text-wrap: pretty;
+  padding-inline: 3px;
+}
+
+.prema-reader .prema-pad-original footer {
+  border-color: var(--border-subtle);
+  padding-top: 18px;
+  margin-top: 40px;
+}
+
+.prema-reader .prema-pad-meaning {
+  padding: clamp(26px, 3vw, 38px);
+  border-left: 1px solid var(--border-subtle);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-surface-warm) 94%, var(--accent-soft)), var(--bg-surface-warm));
+}
+
+.prema-reader .prema-pad-meaning > div > div:first-child {
+  border-color: var(--border-subtle);
+  padding-bottom: 13px;
+}
+
+.prema-reader .prema-pad-meaning .scaled-arth {
+  color: var(--ink-secondary);
+  font-size: calc(clamp(1.04rem, .98rem + .25vw, 1.18rem) * var(--reader-scale));
+  line-height: 2.08;
+  text-wrap: pretty;
+}
+
+.prema-reader .prema-pad-meaning .scaled-meaning {
+  color: var(--ink-muted);
+  font-size: calc(clamp(1.01rem, .96rem + .19vw, 1.13rem) * var(--reader-scale));
+  line-height: 1.88;
+  text-wrap: pretty;
+}
+
+.prema-reader .prema-pad-page > nav button {
+  min-height: 76px;
+  padding: 14px 16px;
+  border-color: var(--border-subtle);
+  border-radius: 14px;
+  background: var(--bg-surface);
+}
+
+.prema-reader .prema-pad-page > nav button:hover {
+  border-color: var(--accent-border);
+  background: var(--bg-surface-warm);
+  transform: translateY(-1px);
+}
+
+/* Contents and searchable index */
+.prema-reader .prema-toc-page,
+.prema-reader .prema-index-page {
+  max-width: 1180px;
+  padding-top: 32px;
+  padding-bottom: 100px;
+}
+
+.prema-reader .prema-toc-card,
+.prema-reader .prema-index-card {
+  padding: clamp(23px, 4vw, 48px);
+}
+
+.prema-reader .prema-toc-card > header,
+.prema-reader .prema-index-card > header {
+  border-color: var(--border-subtle);
+  padding-bottom: 25px;
+  margin-bottom: 30px;
+}
+
+.prema-reader .prema-toc-card h1,
+.prema-reader .prema-index-card h1 {
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  line-height: 1.45;
+}
+
+.prema-reader .prema-toc-card h2.font-ui {
+  color: var(--accent);
+  letter-spacing: .2em;
+}
+
+.prema-reader .prema-toc-card button,
+.prema-reader .prema-index-card button {
+  min-height: 52px;
+  border-radius: 12px;
+}
+
+.prema-reader .prema-index-card input[type="search"] {
+  min-height: 50px;
+  border-radius: 12px;
+  border-color: var(--border-subtle);
+}
+
+.prema-reader .prema-index-card input[type="search"]:focus {
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.prema-reader .prema-index-card .mt-7.grid > div {
+  min-height: 158px;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--bg-surface-warm);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.prema-reader .prema-index-card .mt-7.grid > div:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-border);
+  box-shadow: 0 12px 24px rgba(53, 38, 23, .065);
+}
+
+.prema-reader .prema-index-card .mt-7.grid > div > button:first-child {
+  min-height: 0;
+}
+
+.prema-reader .prema-index-card .mt-7.grid > div > div:last-child {
+  border-color: var(--border-subtle);
+}
+
+.prema-reader .prema-index-card [role="group"] button {
+  min-height: 36px;
+  padding: 6px 13px;
+  border-radius: 9px;
+}
+
+.prema-reader .prema-index-card [aria-pressed="true"] {
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+/* Information slides */
+.prema-reader main > .page-reveal > article:not(.prema-pad-page) > .folio-card,
+.prema-reader main > .page-reveal > article:not(.prema-pad-page) > div.folio-card {
+  border-radius: 22px;
+}
+
+.prema-reader .page-reveal {
+  transform-origin: 50% 12%;
+  animation: premaPageEnter .38s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes premaPageEnter {
+  from { opacity: 0; transform: translateY(10px) scale(.996); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Floating reader controls */
+.prema-reader .reader-pagination {
+  bottom: max(18px, env(safe-area-inset-bottom));
+  min-height: 58px;
+  padding: 7px 9px;
+  gap: 5px;
+  border-color: color-mix(in srgb, var(--border-strong) 64%, transparent);
+  border-radius: 17px;
+  background: var(--bg-glass);
+  box-shadow: var(--shadow-float);
+  backdrop-filter: blur(22px) saturate(125%);
+}
+
+.prema-reader .reader-pagination button {
+  min-height: 40px;
+  border-radius: 11px;
+}
+
+.prema-reader .reader-pagination > span {
+  font-size: 12px;
+}
+
+.prema-reader .reader-pagination input {
+  min-height: 36px;
+  width: 70px;
+  border-radius: 10px;
+}
+
+/* Focus mode */
+.prema-reader .fixed.top-4.right-4 {
+  min-height: 46px;
+  padding: 5px 8px;
+  border-color: var(--border-strong);
+  border-radius: 14px;
+  background: var(--bg-glass);
+  box-shadow: var(--shadow-float);
+}
+
+/* Shared controls, drawer, and touch targets */
+.prema-reader button {
+  transition:
+    color .18s ease,
+    background-color .18s ease,
+    border-color .18s ease,
+    box-shadow .18s ease,
+    transform .18s ease;
+}
+
+.prema-reader input,
+.prema-reader select {
+  color: var(--ink-primary);
+}
+
+.prema-reader input::placeholder {
+  color: var(--ink-subtle);
+  opacity: .85;
+}
+
+.prema-reader [role="dialog"],
+.prema-reader [role="presentation"] {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.prema-reader aside {
+  border-color: var(--border-subtle);
+  background: var(--bg-surface);
+  box-shadow: -20px 0 70px rgba(0,0,0,.14);
+}
+
+/* Small laptop and tablet */
+@media (max-width: 1024px) {
+  .prema-reader .prema-cover-card {
+    min-height: 0;
+  }
+  .prema-reader .prema-cover-art > div.relative {
+    min-height: 360px;
+  }
+  .prema-reader .prema-cover-copy {
+    padding: 46px 38px;
+  }
+  .prema-reader .prema-pad-folio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .prema-reader .prema-pad-meaning {
+    border-left: 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .prema-reader .prema-pad-original .scaled-verse {
+    max-width: 60ch;
+  }
+}
+
+@media (max-width: 640px) {
+  .prema-reader .reader-topbar > div {
+    height: 58px;
+    padding-inline: 12px;
+    gap: 5px;
+  }
+  .prema-reader .reader-topbar button[aria-label="Go to cover"] {
+    padding-inline: 4px;
+    gap: 6px;
+  }
+  .prema-reader .reader-topbar button[aria-label="Go to cover"] span {
+    font-size: 13px;
+  }
+  .prema-reader .reader-topbar .font-dev.text-xs {
+    display: none;
+  }
+  .prema-reader .reader-topbar > div > div:last-child {
+    gap: 5px;
+  }
+  .prema-reader .reader-topbar button[aria-label="Enter Focus Mode"] {
+    padding-inline: 9px;
+  }
+  .prema-reader .prema-cover {
+    padding: 16px 12px 54px;
+  }
+  .prema-reader .prema-cover-card {
+    border-radius: 19px;
+  }
+  .prema-reader .prema-cover-card::before {
+    inset: 6px;
+    border-radius: 14px;
+  }
+  .prema-reader .prema-cover-art {
+    padding: 13px;
+  }
+  .prema-reader .prema-cover-art > div.relative {
+    min-height: 0;
+    aspect-ratio: 4 / 4.5;
+    border-radius: 13px;
+  }
+  .prema-reader .prema-cover-art > p {
+    margin: 12px 0 1px;
+    font-size: 9px;
+  }
+  .prema-reader .prema-cover-copy {
+    padding: 30px 23px 27px;
+  }
+  .prema-reader .prema-cover-copy::after {
+    right: 14px;
+    top: 8px;
+    font-size: 5.3rem;
+  }
+  .prema-reader .prema-cover-copy h1 {
+    max-width: none;
+    margin-top: 16px;
+    font-size: clamp(2.25rem, 10vw, 3.2rem);
+    line-height: 1.42;
+  }
+  .prema-reader .prema-cover-copy > p.font-editorial {
+    font-size: 1.35rem;
+  }
+  .prema-reader .prema-cover-copy .scaled-prose-hi {
+    font-size: 1.04rem;
+    line-height: 2.05;
+  }
+  .prema-reader .prema-cover-copy .mt-8.flex {
+    margin-top: 23px;
+    gap: 8px;
+  }
+  .prema-reader .prema-cover-copy button {
+    min-height: 46px;
+    padding-inline: 15px;
+    font-size: 12px;
+  }
+  .prema-reader .prema-cover-copy > div:last-child {
+    margin-top: 22px;
+    padding-top: 14px;
+    font-size: 10px;
+  }
+  .prema-reader .prema-pad-page {
+    padding: 17px 12px 96px;
+  }
+  .prema-reader .prema-pad-page > header {
+    margin-bottom: 16px;
+    gap: 12px;
+  }
+  .prema-reader .prema-pad-page > header h1 {
+    font-size: 1.7rem;
+  }
+  .prema-reader .prema-pad-original {
+    padding: 23px 19px 22px;
+  }
+  .prema-reader .prema-pad-original .scaled-verse {
+    font-size: calc(1.28rem * var(--reader-scale));
+    line-height: 2.08;
+  }
+  .prema-reader .prema-pad-meaning {
+    padding: 23px 19px;
+  }
+  .prema-reader .prema-pad-meaning .scaled-arth {
+    font-size: calc(1.02rem * var(--reader-scale));
+    line-height: 2;
+  }
+  .prema-reader .prema-pad-meaning .scaled-meaning {
+    font-size: calc(.99rem * var(--reader-scale));
+    line-height: 1.82;
+  }
+  .prema-reader .prema-pad-page > nav button {
+    min-height: 66px;
+    padding: 10px 12px;
+  }
+  .prema-reader .prema-toc-page,
+  .prema-reader .prema-index-page {
+    padding: 17px 12px 96px;
+  }
+  .prema-reader .prema-toc-card,
+  .prema-reader .prema-index-card {
+    padding: 23px 17px;
+    border-radius: 17px;
+  }
+  .prema-reader .reader-pagination {
+    bottom: max(10px, env(safe-area-inset-bottom));
+    min-height: 54px;
+    padding: 6px;
+    gap: 2px;
+    border-radius: 15px;
+    max-width: calc(100vw - 16px);
+  }
+  .prema-reader .reader-pagination button {
+    min-width: 36px;
+    min-height: 38px;
+    padding-inline: 8px;
+  }
+  .prema-reader .reader-pagination input {
+    width: 55px;
+  }
+  .prema-reader .fixed.top-4.right-4 {
+    top: max(9px, env(safe-area-inset-top));
+    right: 9px;
+    min-height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prema-reader .page-reveal {
+    animation: none;
+  }
+  .prema-reader button,
+  .prema-reader img {
+    transition: none !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .prema-reader .folio-card,
+  .prema-reader .prema-pad-page > nav button,
+  .prema-reader .reader-pagination {
+    border-width: 2px;
+  }
+}
+
+@media print {
+  .prema-reader {
+    background: #fff !important;
+    color: #201810 !important;
+  }
+  .prema-reader .folio-card {
+    box-shadow: none !important;
+  }
+}
