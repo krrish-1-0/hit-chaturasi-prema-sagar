@@ -21,10 +21,10 @@ export function TitleView({
   onResume,
 }: TitleSlideProps) {
   return (
-    <section className="mx-auto w-full max-w-5xl px-5 sm:px-8 pt-6 sm:pt-10 pb-12">
-      <div className="folio-card rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+    <section className="mx-auto w-full max-w-5xl px-5 sm:px-8 pt-6 sm:pt-10 pb-12 prema-cover">
+      <div className="folio-card rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 prema-cover-card">
         {/* Framed Archival Plate */}
-        <div className="lg:col-span-5 bg-[var(--bg-surface-warm)] p-4 sm:p-6 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)]">
+        <div className="lg:col-span-5 bg-[var(--bg-surface-warm)] p-4 sm:p-6 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] prema-cover-art">
           <div className="relative overflow-hidden rounded-xl border border-[var(--border-subtle)] aspect-[4/3] lg:aspect-[4/5]">
             {s.image && (
               <img
@@ -41,7 +41,7 @@ export function TitleView({
         </div>
 
         {/* Title Folio */}
-        <div className="lg:col-span-7 px-6 sm:px-10 md:px-12 py-10 sm:py-14 flex flex-col justify-center">
+        <div className="lg:col-span-7 px-6 sm:px-10 md:px-12 py-10 sm:py-14 flex flex-col justify-center prema-cover-copy">
           <div className="flex items-center gap-2.5 text-[var(--accent)]">
             <LotusMark className="h-5 w-5 shrink-0" />
             <span className="font-dev text-sm tracking-[0.06em]">{s.kicker}</span>

@@ -20,8 +20,8 @@ export function TocView({ items, onGo }: TocViewProps) {
   }, [items]);
 
   return (
-    <section className="mx-auto w-full max-w-5xl px-5 sm:px-8 pt-6 sm:pt-10 pb-14">
-      <div className="folio-card rounded-2xl px-6 sm:px-10 md:px-12 py-9 sm:py-12">
+    <section className="mx-auto w-full max-w-5xl px-5 sm:px-8 pt-6 sm:pt-10 pb-14 prema-toc-page">
+      <div className="folio-card rounded-2xl px-6 sm:px-10 md:px-12 py-9 sm:py-12 prema-toc-card">
         <header className="mb-8 pb-6 border-b border-[var(--border-subtle)]">
           <p className="font-dev text-[var(--accent)] text-sm tracking-[0.06em] mb-1.5">
             अनुक्रमणिका
@@ -129,8 +129,8 @@ export function PadIndexView({
   const hasFilters = Boolean(search.trim() || selectedRaga || onlyBookmarked);
 
   return (
-    <section className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-6 sm:pt-9 pb-14">
-      <div className="folio-card rounded-2xl px-5 sm:px-8 md:px-10 py-8 sm:py-10">
+    <section className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-6 sm:pt-9 pb-14 prema-index-page">
+      <div className="folio-card rounded-2xl px-5 sm:px-8 md:px-10 py-8 sm:py-10 prema-index-card">
         {/* Header */}
         <header className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[var(--border-subtle)]">
           <div>
