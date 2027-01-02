@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hit-chaturasi-prema-sagar.vercel.app/sitemap.xml
